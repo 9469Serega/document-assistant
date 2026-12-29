@@ -21,15 +21,17 @@
 
 ## Як запустити
 
-    python3 document-assistant/scripts/khdu_check.py coursework "курсова.docx"
+Команди виконуються з каталогу навички `document-assistant`.
+
+    python3 scripts/khdu_check.py coursework "курсова.docx"
 
 Застосувати правила конкретної кафедри через JSON overlay:
 
-    python3 document-assistant/scripts/khdu_check.py coursework "курсова.docx" --overlay "department-overlay.json"
+    python3 scripts/khdu_check.py coursework "курсова.docx" --overlay "department-overlay.json"
 
 Якщо є повний DOCX-зразок роботи, додатково порівняти його:
 
-    python3 document-assistant/scripts/khdu_check.py coursework "курсова.docx" --template "шаблон-кафедри.docx"
+    python3 scripts/khdu_check.py coursework "курсова.docx" --template "шаблон-кафедри.docx"
 
 Параметр --template очікує повний зразок документа. Для титульного аркуша окремо звірити першу сторінку візуально з останнім офіційним титульним зразком кафедри.
 

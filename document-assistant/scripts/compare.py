@@ -5,6 +5,7 @@ from xml.etree import ElementTree as ET
 import argparse
 import json
 import re
+import sys
 import zipfile
 import zlib
 
@@ -276,6 +277,7 @@ if __name__=='__main__':
     cli.add_argument('template',type=Path)
     cli.add_argument('work',type=Path)
     args=cli.parse_args()
+    sys.stdout.reconfigure(encoding='utf-8')
     try:print(json.dumps(compare(read(args.template),read(args.work)),ensure_ascii=False,indent=2))
     except (OSError,zipfile.BadZipFile,ET.ParseError,KeyError,ValueError,AttributeError,RuntimeError,OverflowError,zlib.error,EOFError) as e:
         cli.error(f'Не вдалося прочитати DOCX. Перевірте формат, захист і цілісність. {e}')
