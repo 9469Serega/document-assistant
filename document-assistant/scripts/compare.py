@@ -132,7 +132,7 @@ def read(path):
             subs.append((sub[1],i))
         chapter=re.match(r'^(РОЗДІЛ|ГЛАВА|CHAPTER)\s+(\d+)\b',key)
         if chapter:key=chapter[0]
-        if re.fullmatch(r'(?:КУРСОВА|ДИПЛОМНА|КВАЛІФІКАЦІЙНА|КУРСОВАЯ|ДИПЛОМНАЯ) (?:РОБОТА|РАБОТА)',key):
+        if re.fullmatch(r'(?:КУРСОВА|ДИПЛОМНА|КВАЛІФІКАЦІЙНА|КУРСОВАЯ|ДИПЛОМНАЯ) (?:РОБОТА|РАБОТА)(?: \(ПРОЄКТ\))?',key):
             role='вид роботи'
         elif key in ('ВВЕДЕНИЕ','СОДЕРЖАНИЕ','ЗАКЛЮЧЕНИЕ','АННОТАЦИЯ','ПРИЛОЖЕНИЯ','СПИСОК ЛИТЕРАТУРЫ',
                    'INTRODUCTION','CONTENTS','CONCLUSIONS','CONCLUSION','REFERENCES','APPENDICES','ВСТУП','ЗМІСТ','ВИСНОВКИ','АНОТАЦІЯ','РЕФЕРАТ','ABSTRACT','ДОДАТКИ',

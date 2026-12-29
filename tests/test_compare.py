@@ -81,7 +81,7 @@ class ComparisonTests(TestCase):
 
     def test_thesis_structure(self):
         rows = differences(compare(read(DIPLOMA), read(FIXED)))
-        self.assertCountEqual([r[1] for r in rows], ['АНОТАЦІЯ','ABSTRACT','РОЗДІЛ 3','ДОДАТКИ'])
+        self.assertCountEqual([r[1] for r in rows], ['РОЗДІЛ 3','ДОДАТКИ'])
 
     def test_template_has_placeholders(self):
         doc = read(DIPLOMA)
@@ -91,7 +91,7 @@ class ComparisonTests(TestCase):
 
     def test_custom_template(self):
         rows = differences(compare(read(ERRORS), read(FIXED)))
-        self.assertIn(['секція 1', 'ліве поле, мм', 20.0, 30.0], rows)
+        self.assertIn(['секція 1', 'ліве поле, мм', 20.0, 40.0], rows)
 
     def test_bold_heading(self):
         report = self.modified(lambda x: change(x, 'ВСТУП', 'b', val=0))
@@ -110,8 +110,8 @@ class ComparisonTests(TestCase):
         self.assertEqual(differences(report)[0][-1], -12.7)
 
     def test_title_size(self):
-        report = self.modified(lambda x: change(x, 'КУРСОВА', 'sz', val=28))
-        self.assertEqual(differences(report)[0][1:], ['кегль, пт',18,14])
+        report = self.modified(lambda x: change(x, 'Курсова', 'sz', val=28))
+        self.assertEqual(differences(report)[0][1:], ['кегль, пт',15,14])
 
     def test_hidden_heading(self):
         report = self.modified(lambda x: change(x, 'ВСТУП', 'vanish'))
@@ -136,13 +136,13 @@ class ComparisonTests(TestCase):
         self.assertIn('СТАРИЙ ЗАГОЛОВОК', str(report['зауваження']))
 
     def test_missing_page_field(self):
-        report = self.modified(lambda x: x.clear(), 'word/footer1.xml')
+        report = self.modified(lambda x: x.clear(), 'word/header1.xml')
         self.assertIn('поле PAGE у колонтитулах', str(differences(report)))
 
-    def test_marker_footer(self):
+    def test_marker_header(self):
         def fill(root):
             next(root.iter(W+'t')).text = '{{Рік}}'
-        self.assertIn('footer',str(self.modified(fill, 'word/footer1.xml')['маркери']))
+        self.assertIn('header',str(self.modified(fill, 'word/header1.xml')['маркери']))
 
     def test_table_marker(self):
         def add(root):
