@@ -1,8 +1,7 @@
 interface:
   display_name: Document Assistant
-  short_description: Перевірка курсових і дипломних робіт за шаблоном
-  default_prompt: Використай $document-assistant, щоб звірити мою роботу з шаблоном
-    кафедри та показати розбіжності й способи виправлення.
+  short_description: Перевірка курсових і кваліфікаційних робіт, профіль ХДУ
+  default_prompt: Використай $document-assistant, щоб визначити тип роботи, застосувати актуальні правила ХДУ або шаблон кафедри й показати розбіжності та способи виправлення.
   icon_small: assets/icon.svg
   icon_large: assets/icon.svg
 policy:
