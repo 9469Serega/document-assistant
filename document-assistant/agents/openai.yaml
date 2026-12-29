@@ -1,0 +1,14 @@
+interface:
+  display_name: Document Assistant
+  short_description: Перевірка курсових і дипломних робіт за шаблоном
+  default_prompt: Використай $document-assistant, щоб звірити мою роботу з шаблоном
+    кафедри та показати розбіжності й способи виправлення.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true
